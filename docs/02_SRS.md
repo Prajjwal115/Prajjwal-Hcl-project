@@ -6,8 +6,8 @@
 ---
 
 ## 1. Deployment & Repository Links
-- **GitHub Repository Link:** `https://github.com/<username>/movie-ratings-box-office-analysis`
-- **Live GitHub Pages Dashboard Link:** `https://<username>.github.io/movie-ratings-box-office-analysis/`
+- **GitHub Repository Link:** `https://github.com/Prajjwal115/Prajjwal-Hcl-project.git`
+- **Live GitHub Pages Dashboard Link:** `https://prajjwal115.github.io/Prajjwal-Hcl-project/
 
 *(Replace `<username>` with your GitHub handle after pushing the repository and enabling GitHub Pages from the `main` branch root `/`.)*
 
