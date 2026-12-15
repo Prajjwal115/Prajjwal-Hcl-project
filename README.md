@@ -150,7 +150,7 @@ AI assistance was used to accelerate boilerplate scaffolding for Python ETL scri
 
 ## 7. Demo & Submission Links
 
-- **GitHub Repository:** `https://github.com/<username>/movie-ratings-box-office-analysis`
-- **Live GitHub Pages Dashboard:** `https://<username>.github.io/movie-ratings-box-office-analysis/`
+- **GitHub Repository:** `https://github.com/Prajjwal115/Prajjwal-Hcl-project`
+- **Live GitHub Pages Dashboard:** `https://prajjwal115.github.io/Prajjwal-Hcl-project/`
 - **Executive Presentation:** [`presentation/Movie_Ratings_Box_Office_Analysis.pptx`](presentation/Movie_Ratings_Box_Office_Analysis.pptx)
 - **Executed Notebook:** [`notebooks/Analysis.ipynb`](notebooks/Analysis.ipynb)
