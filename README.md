@@ -1,36 +1,60 @@
 # Movie Ratings and Box-Office Analysis (Project No. 22)
 
-**ABES Engineering College — 2nd Year B.Tech Data Analyst Project (HCL Tech Submission)**  
+**ABES Engineering College** — 2nd Year B.Tech Data Analyst Project (HCL Tech Submission)  
 **Domain:** Sports and Entertainment  
 
-[![Live Dashboard](https://img.shields.io/badge/GitHub%20Pages-Live%20Dashboard-1f4e78?style=flat-square)](https://<username>.github.io/movie-ratings-box-office-analysis/)
-[![Tests](https://img.shields.io/badge/Pipeline%20Tests-7%2F7%20PASS-15803d?style=flat-square)](reports/test_results.csv)
+[![Live Dashboard](https://img.shields.io/badge/GitHub%20Pages-Live%20Dashboard-1f4e78?style=flat-square)](https://prajjwal115.github.io/Prajjwal-Hcl-project/)
+[![Pipeline Tests](https://img.shields.io/badge/Pipeline%20Tests-7%2F7%20PASS-15803d?style=flat-square)](reports/test_results.csv)
 [![SQL Parity](https://img.shields.io/badge/Python%20%3D%20SQL%20Parity-100%25-0f766e?style=flat-square)](reports/genre_verification_log.csv)
 
 ---
 
 ## 1. Problem Statement
-Studios and streaming platforms often analyze audience ratings and box-office revenue in disconnected tables, while naive splitting of multi-genre strings (e.g., `"Action|Adventure|Sci-Fi"`) double-counts studio revenue and missing/zero budgets distort ROI metrics. This project builds an end-to-end Python, SQLite/Oracle SQL Star Schema, automated test suite, and live GitHub Pages dashboard to reconcile movie ratings, production budgets, and net profitability (`Revenue - Budget`) with 100% cross-tool accuracy.
+
+Studios and streaming platforms often analyze audience ratings and box-office revenue in disconnected tables. Naive splitting of multi-genre strings (e.g., `"Action|Adventure|Sci-Fi"`) double-counts studio revenue, while missing or zero budgets distort ROI metrics.
+
+This project builds an end-to-end **Python**, **SQLite/Oracle SQL Star Schema**, **automated test suite**, and **live GitHub Pages dashboard** to reconcile movie ratings, production budgets, and net profitability (`Revenue - Budget`) with 100% cross-tool accuracy.
 
 ---
 
 ## 2. Key Computed Results (Verified Parity)
-- **Catalog Scope:** `1,200` unique movies (`2005–2025`), `12` normalized genres, `2,347` movie-genre bridge links
-- **Total Box-Office Revenue:** **\$231,381,049,773.72 (`$231.38B`)** — *100% identical in Python & SQL (`$0.00` diff)*
-- **Total Production Budget:** **\$75,259,557,993.73 (`$75.26B`)**
-- **Total Net Profit (`Revenue - Budget`):** **\$156,121,491,779.99 (`$156.12B`)** (**207.44%** portfolio ROI)
-- **Average IMDb Rating:** **6.93 / 10** (`91.58%` of releases profitable; `1,099 / 1,200`)
-- **Top Genre by Revenue:** **Sci-Fi** (`$53.75B` across `191` films, avg IMDb `7.04`)
-- **Top Genre by Rating:** **Drama** (`7.17` avg IMDb across `204` films, `$27.56B` revenue)
-- **Top Genre by Average ROI:** **Animation** (`222.39%` avg ROI across `184` films)
-- **#1 Most Profitable Movie:** **The Hidden Horizon: Returns** (`MOV-0373`, `2020`, `Sci-Fi`) — **\$1,878.09M** Net Profit (`586.90%` ROI, IMDb `7.1`)
-- **Manual Genre Reconciliation (`Action`, `Drama`, `Comedy`):** `Action` (`190` films, `6.81` IMDb, `$40.02B`), `Drama` (`204` films, `7.17` IMDb, `$27.56B`), `Comedy` (`196` films, `6.71` IMDb, `$24.95B`) — **PASS (0.00 delta)**
-- **Edge Cases Audited:** `76` imputed missing/zero budgets, `51` zero-revenue releases, `18` metadata & `14` rating duplicates removed, `8` orphan ratings quarantined (`data/clean/data_quality_log.csv`)
-- **Automated Test Suite (`tests/test_pipeline.py`):** **7 / 7 PASS** (`reports/test_results.csv`)
+
+### Portfolio Summary
+
+| Metric | Value | Notes |
+| :--- | :--- | :--- |
+| **Catalog Scope** | 1,200 unique movies (2005–2025) | 12 normalized genres, 2,347 movie-genre bridge links |
+| **Total Box-Office Revenue** | **$231,381,049,773.72** ($231.38B) | 100% identical in Python & SQL ($0.00 diff) |
+| **Total Production Budget** | **$75,259,557,993.73** ($75.26B) | Includes 76 imputed missing/zero budgets |
+| **Total Net Profit** | **$156,121,491,779.99** ($156.12B) | 207.44% portfolio ROI |
+| **Average IMDb Rating** | **6.93 / 10** | 91.58% of releases profitable (1,099 / 1,200) |
+| **#1 Most Profitable Movie** | **The Hidden Horizon: Returns** (`MOV-0373`) | 2020, Sci-Fi — **$1,878.09M** Net Profit (586.90% ROI, IMDb 7.1) |
+
+### Category Leaders
+
+| Category | Winner | Key Figures |
+| :--- | :--- | :--- |
+| **Top Genre by Revenue** | **Sci-Fi** | $53.75B across 191 films (avg IMDb 7.04) |
+| **Top Genre by Rating** | **Drama** | 7.17 avg IMDb across 204 films ($27.56B revenue) |
+| **Top Genre by Average ROI** | **Animation** | 222.39% avg ROI across 184 films |
+
+### Manual Genre Reconciliation (Python vs. SQL)
+
+| Genre | Films | Avg IMDb | Total Revenue | Status |
+| :--- | :---: | :---: | :---: | :---: |
+| **Action** | 190 | 6.81 | $40.02B | PASS (0.00 delta) |
+| **Drama** | 204 | 7.17 | $27.56B | PASS (0.00 delta) |
+| **Comedy** | 196 | 6.71 | $24.95B | PASS (0.00 delta) |
+
+### Data Quality & Testing Audit
+
+- **Edge Cases Handled (`data/clean/data_quality_log.csv`):** 76 imputed missing/zero budgets, 51 zero-revenue releases, 18 metadata duplicates removed, 14 rating duplicates removed, and 8 orphan ratings quarantined.
+- **Automated Test Suite (`tests/test_pipeline.py`):** **7 / 7 PASS** (logged in [`reports/test_results.csv`](reports/test_results.csv)).
 
 ---
 
-## 3. Repository Folder Structure
+## 3. Repository Structure
+
 ```text
 movie-ratings-box-office-analysis/
 ├── index.html                        # Root entry point for GitHub Pages (github.io)
@@ -74,52 +98,59 @@ movie-ratings-box-office-analysis/
 ---
 
 ## 4. How to Run in 5 Steps
-1. **Install Dependencies:**
+
+1. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
-2. **Generate Raw Data & Clean into Star Schema:**
+
+2. **Generate raw data and clean into Star Schema:**
    ```bash
    python src/01_generate_data.py
    python src/02_clean_data.py
    ```
-3. **Load SQLite Database & Run All 7 SQL Queries:**
+
+3. **Load SQLite database and execute all 7 SQL queries:**
    ```bash
    python src/03_load_sql.py
    ```
-4. **Run Analysis, Charts, Automated Tests, Notebook & PowerPoint:**
+
+4. **Run analysis, charts, automated tests, notebook, and presentation builder:**
    ```bash
    python src/04_analysis_charts.py
    python tests/test_pipeline.py
    python src/build_notebook.py
    python presentation/generate_ppt.py
    ```
-5. **Preview the Live Interactive Dashboard Locally:**
+
+5. **Preview the live interactive dashboard locally:**
    ```bash
    python -m http.server 8000
    ```
-   Then open `http://localhost:8000` in your browser (or push to GitHub and enable **Settings -> Pages -> Deploy from `main` / root**).
+   Open `http://localhost:8000` in your browser, or push to GitHub and enable **Settings → Pages → Deploy from `main` / root**.
 
 ---
 
 ## 5. Data Source & Key Assumptions
-- **Data Source:** Synthetic IMDb/TMDB-style raw CSV datasets (`data/raw/movies_metadata_raw.csv`, `data/raw/movie_ratings_raw.csv`) generated deterministically with `SEED = 42`.
-- **Assumptions:**
-  - Studio totals aggregate over unique `movie_id` rows in `fact_movies` (`movies_clean.csv`) to prevent multi-genre double counting.
-  - Genre aggregates join `fact_movies` through `bridge_movie_genre` and `dim_genre`.
-  - Missing/zero/negative budgets (`76` rows) are imputed via primary-genre median valid budget and flagged (`budget_imputed_flag=1`); missing/zero revenues (`51` rows) are standardized to `0.0` and flagged (`zero_revenue_flag=1`).
+
+- **Data Source:** Synthetic IMDb/TMDB-style raw CSV datasets (`data/raw/movies_metadata_raw.csv` and `data/raw/movie_ratings_raw.csv`) generated deterministically with `SEED = 42`.
+- **No Double Counting:** Studio totals aggregate over unique `movie_id` rows in `fact_movies` (`movies_clean.csv`).
+- **Genre Normalization:** Genre aggregates join `fact_movies` through `bridge_movie_genre` and `dim_genre`.
+- **Imputation & Flagging:**
+  - Missing, zero, or negative budgets (76 rows) are imputed using the primary-genre median valid budget and flagged (`budget_imputed_flag = 1`).
+  - Missing or zero revenues (51 rows) are standardized to `0.0` and flagged (`zero_revenue_flag = 1`).
 
 ---
 
 ## 6. AI Usage & Verification Statement
-AI assistance was used to accelerate boilerplate scaffolding for Python ETL scripts, SQL DDL/queries, dashboard UI styling, and documentation formatting. Every single metric, table, chart, SQL output, notebook execution, PowerPoint slide, and test assertion was **executed locally in Python/SQLite** and verified against `tests/test_pipeline.py` (`7/7 PASS`) and `reports/genre_verification_log.csv` (`0.00` Python-vs-SQL delta) with zero fabricated numbers.
+
+AI assistance was used to accelerate boilerplate scaffolding for Python ETL scripts, SQL DDL/queries, dashboard UI styling, and documentation formatting. Every metric, table, chart, SQL output, notebook execution, PowerPoint slide, and test assertion was **executed locally in Python/SQLite** and verified against `tests/test_pipeline.py` (7/7 PASS) and `reports/genre_verification_log.csv` (0.00 Python-vs-SQL delta) with zero fabricated numbers.
 
 ---
 
 ## 7. Demo & Submission Links
+
 - **GitHub Repository:** `https://github.com/<username>/movie-ratings-box-office-analysis`
 - **Live GitHub Pages Dashboard:** `https://<username>.github.io/movie-ratings-box-office-analysis/`
 - **Executive Presentation:** [`presentation/Movie_Ratings_Box_Office_Analysis.pptx`](presentation/Movie_Ratings_Box_Office_Analysis.pptx)
 - **Executed Notebook:** [`notebooks/Analysis.ipynb`](notebooks/Analysis.ipynb)
-#   P r a j j w a l - H c l - p r o j e c t  
- 
