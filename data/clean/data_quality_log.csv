@@ -1,0 +1,16 @@
+issue,rule_applied,rows_affected
+Duplicate movie_id in metadata,Removed exact duplicate movie_id records keeping the first deterministic entry.,18
+Duplicate movie_id in ratings,Removed duplicate movie_id rating rows keeping the first deterministic entry.,14
+Orphan ratings without matching movie_id,Quarantined unmatched rating rows into orphan_ratings_log.csv prior to inner join.,8
+Leading/trailing whitespace in movie titles,Stripped leading and trailing whitespace from all movie titles.,51
+Inconsistent casing/whitespace in language,Trimmed whitespace and standardized language names to Title Case.,51
+Inconsistent casing in audience_sentiment,Standardized audience_sentiment labels to Title Case (Positive/Mixed/Negative).,45
+Mixed date formats or missing release_date,Parsed DD/MM/YYYY and missing dates into ISO YYYY-MM-DD (defaulting missing to June 15 of release_year).,135
+Mixed multi-genre delimiters and casing,Normalized pipe/comma delimiters and casing into canonical genres_list and exploded into bridge_movie_genre.,327
+Missing or non-positive runtime_min,Imputed missing or <=0 runtime values with the median valid runtime across movies.,16
+"Missing, zero, or negative budget_usd",Flagged budget_imputed_flag=1 and imputed invalid budgets using the primary_genre median valid budget.,76
+"Zero, negative, or missing revenue_usd",Standardized NaN/negative revenues to 0.0 and set zero_revenue_flag=1 for reconciliation without null sums.,51
+Out-of-range (>10 or <0) or missing imdb_rating,Replaced invalid or missing IMDb ratings with the primary_genre median valid rating.,29
+Missing or out-of-range tmdb_rating,Filled missing TMDB ratings using the cleaned IMDb rating for the same movie.,22
+Negative or missing vote_count,Imputed negative or missing vote counts with the median valid vote count.,14
+Missing or invalid critic_score,Imputed missing critic scores as imdb_rating * 10.,28

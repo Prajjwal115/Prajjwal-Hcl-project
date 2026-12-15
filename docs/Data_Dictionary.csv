@@ -1,0 +1,49 @@
+table,column,type,description,example_or_rule
+movies_metadata_raw.csv,movie_id,TEXT,Unique movie identifier (contains injected duplicates in raw),MOV-0001
+movies_metadata_raw.csv,title,TEXT,Movie title (may contain leading/trailing whitespace in raw),The Silent Horizon
+movies_metadata_raw.csv,release_date,TEXT,Release date in mixed YYYY-MM-DD or DD/MM/YYYY formats or NULL,2019-07-14
+movies_metadata_raw.csv,release_year,INTEGER,Four-digit theatrical release year (2005-2025),2019
+movies_metadata_raw.csv,genres_raw,TEXT,Delimited genres using pipe '|' or comma ',' with mixed case,Action|Adventure|Sci-Fi
+movies_metadata_raw.csv,language,TEXT,Primary release language (mixed casing/spaces in raw),English
+movies_metadata_raw.csv,mpaa_rating,TEXT,MPAA age classification (G / PG / PG-13 / R),PG-13
+movies_metadata_raw.csv,runtime_min,REAL,Movie duration in minutes (may be <=0 or NaN in raw),124.0
+movies_metadata_raw.csv,budget_usd,REAL,Production budget in USD (may be 0 / negative / NaN in raw),75000000.0
+movies_metadata_raw.csv,revenue_usd,REAL,Worldwide box-office gross in USD (may be 0 / negative / NaN in raw),210500000.0
+movie_ratings_raw.csv,rating_id,TEXT,Unique rating record identifier,RAT-0001
+movie_ratings_raw.csv,movie_id,TEXT,Foreign key to movie metadata (contains duplicates and orphans in raw),MOV-0001
+movie_ratings_raw.csv,imdb_rating,REAL,IMDb user rating on 0-10 scale (contains >10 or NaN in raw),7.6
+movie_ratings_raw.csv,tmdb_rating,REAL,TMDB user rating on 0-10 scale (may be NaN in raw),7.4
+movie_ratings_raw.csv,vote_count,REAL,Total audience votes (may be negative in raw),142500.0
+movie_ratings_raw.csv,critic_score,REAL,Critic score on 0-100 scale (may be NaN in raw),78.0
+movie_ratings_raw.csv,audience_sentiment,TEXT,Categorical sentiment label (Positive / Mixed / Negative),Positive
+fact_movies (movies_clean.csv),movie_id,TEXT (PK),Unique cleaned movie identifier (1 row per movie),MOV-0001
+fact_movies (movies_clean.csv),title,TEXT,Trimmed clean movie title,The Silent Horizon
+fact_movies (movies_clean.csv),release_date,TEXT (ISO Date),Standardized YYYY-MM-DD release date,2019-07-14
+fact_movies (movies_clean.csv),release_year,INTEGER (FK),Release year referencing dim_date(release_year),2019
+fact_movies (movies_clean.csv),release_month,INTEGER,Extracted month number (1-12),7
+fact_movies (movies_clean.csv),primary_genre,TEXT,First listed normalized genre for the film,Action
+fact_movies (movies_clean.csv),genres_list,TEXT,Canonical pipe-delimited normalized genres,Action|Adventure|Sci-Fi
+fact_movies (movies_clean.csv),genre_count,INTEGER,Number of distinct genres assigned to the movie (>=1),3
+fact_movies (movies_clean.csv),language,TEXT,Trimmed Title Case language name,English
+fact_movies (movies_clean.csv),mpaa_rating,TEXT,MPAA rating category,PG-13
+fact_movies (movies_clean.csv),runtime_min,INTEGER,Cleaned duration in minutes (>0),124
+fact_movies (movies_clean.csv),budget_usd,REAL,Cleaned production budget in USD (>0; imputed if missing/<=0),75000000.0
+fact_movies (movies_clean.csv),revenue_usd,REAL,Cleaned box-office revenue in USD (>=0; NaN/negative set to 0.0),210500000.0
+fact_movies (movies_clean.csv),net_profit_usd,REAL,Derived metric: revenue_usd - budget_usd,135500000.0
+fact_movies (movies_clean.csv),roi_pct,REAL,Derived metric: ((revenue_usd - budget_usd) / budget_usd) * 100,180.67
+fact_movies (movies_clean.csv),imdb_rating,REAL,Cleaned IMDb rating constrained to [0.0..10.0],7.6
+fact_movies (movies_clean.csv),tmdb_rating,REAL,Cleaned TMDB rating constrained to [0.0..10.0],7.4
+fact_movies (movies_clean.csv),weighted_rating,REAL,Composite score: 0.6 * imdb_rating + 0.4 * tmdb_rating,7.52
+fact_movies (movies_clean.csv),vote_count,INTEGER,Cleaned non-negative audience vote count,142500
+fact_movies (movies_clean.csv),critic_score,INTEGER,Cleaned critic score constrained to [0..100],78
+fact_movies (movies_clean.csv),audience_sentiment,TEXT,Normalized Title Case sentiment (Positive/Mixed/Negative),Positive
+fact_movies (movies_clean.csv),budget_imputed_flag,INTEGER,1 if raw budget was missing/zero/negative and imputed; else 0,0
+fact_movies (movies_clean.csv),zero_revenue_flag,INTEGER,1 if cleaned revenue_usd == 0.0; else 0,0
+dim_genre (dim_genre.csv),genre_id,TEXT (PK),Unique normalized genre surrogate key,GEN-01
+dim_genre (dim_genre.csv),genre_name,TEXT (UNIQUE),Normalized genre label (12 distinct genres),Action
+bridge_movie_genre (bridge_movie_genre.csv),movie_id,TEXT (PK/FK),Movie identifier referencing fact_movies(movie_id),MOV-0001
+bridge_movie_genre (bridge_movie_genre.csv),genre_id,TEXT (PK/FK),Genre identifier referencing dim_genre(genre_id),GEN-01
+bridge_movie_genre (bridge_movie_genre.csv),is_primary_genre,INTEGER,1 if this genre is the film's primary genre; else 0,1
+dim_date (dim_date.csv),release_year,INTEGER (PK),Distinct release year (2005-2025),2019
+dim_date (dim_date.csv),decade,TEXT,Decade bucket label,2010s
+dim_date (dim_date.csv),era_label,TEXT,Industry distribution era classification,Streaming Rise (2013-2019)

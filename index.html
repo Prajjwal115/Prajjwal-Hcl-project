@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Ratings & Box-Office Analysis | Project #22 — ABESEC & HCL Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="eyebrow-row">
+          <span class="badge badge-primary">Project No. 22 · Sports &amp; Entertainment</span>
+          <span class="badge badge-success" id="parityBadge">
+            <span class="dot"></span> Python = SQL = Dashboard Verified
+          </span>
+        </div>
+        <h1>Movie Ratings &amp; Box-Office Analysis</h1>
+        <p class="subtitle">
+          ABES Engineering College · 2nd Year B.Tech Data Analyst Project (HCL Tech Submission)
+        </p>
+      </div>
+      <div class="header-actions">
+        <div class="nav-tabs" role="tablist" aria-label="Dashboard Sections">
+          <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Overview &amp; Charts</button>
+          <button class="tab-btn" data-tab="explorer" role="tab" aria-selected="false">Movie Explorer</button>
+          <button class="tab-btn" data-tab="governance" role="tab" aria-selected="false">Data Quality &amp; SQL Audit</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Multi-genre methodology notice -->
+    <section class="methodology-banner" aria-label="Multi-Genre Normalization Note">
+      <div class="banner-icon">★</div>
+      <div class="banner-text">
+        <strong>Star-Schema Accounting Rule:</strong>
+        Studio-wide totals aggregate over unique <code>movie_id</code> rows in <code>fact_movies</code> (zero double-counting).
+        Genre metrics normalize multi-genre films (e.g., <code>Action|Adventure|Sci-Fi</code>) via <code>bridge_movie_genre</code> so each genre reflects every tagged title.
+      </div>
+      <div class="banner-meta" id="datasetTimestamp">Loading dataset...</div>
+    </section>
+
+    <!-- Interactive Slicer Bar -->
+    <section class="filter-panel card" aria-label="Interactive Slicers">
+      <div class="filter-grid">
+        <div class="filter-item">
+          <label for="genreFilter">Genre (Bridge Normalized)</label>
+          <select id="genreFilter">
+            <option value="ALL">All Genres (Studio Total)</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="yearFrom">From Year</label>
+          <select id="yearFrom"></select>
+        </div>
+        <div class="filter-item">
+          <label for="yearTo">To Year</label>
+          <select id="yearTo"></select>
+        </div>
+        <div class="filter-item">
+          <label for="languageFilter">Language</label>
+          <select id="languageFilter">
+            <option value="ALL">All Languages</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="mpaaFilter">MPAA Rating</label>
+          <select id="mpaaFilter">
+            <option value="ALL">All Ratings</option>
+          </select>
+        </div>
+        <div class="filter-item filter-search">
+          <label for="searchInput">Search Title / ID</label>
+          <input id="searchInput" type="search" placeholder="e.g. Horizon, MOV-0042..." />
+        </div>
+        <div class="filter-item filter-reset">
+          <button id="resetBtn" class="btn-secondary" type="button">Reset Filters</button>
+        </div>
+      </div>
+      <div class="active-filter-summary" id="filterSummary">Showing all movies</div>
+    </section>
+
+    <!-- TAB 1: OVERVIEW & CHARTS -->
+    <section id="tab-overview" class="tab-panel active">
+      <!-- 5 KPI Tiles -->
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">Movies Analyzed</div>
+          <div class="kpi-value" id="kpiMovies">—</div>
+          <div class="kpi-sub" id="kpiProfitableShare">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Total Box-Office Revenue</div>
+          <div class="kpi-value" id="kpiRevenue">—</div>
+          <div class="kpi-sub" id="kpiAvgRevenue">—</div>
+        </article>
+        <article class="kpi-card accent-teal">
+          <div class="kpi-label">Total Net Profit (Rev − Budget)</div>
+          <div class="kpi-value" id="kpiProfit">—</div>
+          <div class="kpi-sub" id="kpiRoi">—</div>
+        </article>
+        <article class="kpi-card accent-amber">
+          <div class="kpi-label">Average IMDb Rating</div>
+          <div class="kpi-value" id="kpiRating">—</div>
+          <div class="kpi-sub" id="kpiWeightedRating">—</div>
+        </article>
+        <article class="kpi-card accent-rose">
+          <div class="kpi-label">Data Edge Cases Tracked</div>
+          <div class="kpi-value" id="kpiEdgeCases">—</div>
+          <div class="kpi-sub" id="kpiEdgeDetail">—</div>
+        </article>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="charts-grid">
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Annual Box-Office Revenue &amp; Profit Trend</h2>
+              <p class="card-sub">Yearly totals with net profit trajectory (SQL Q4 <code>LAG()</code> parity)</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="yearlyChart"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Genre Revenue &amp; IMDb Rating</h2>
+              <p class="card-sub">Multi-genre exploded performance via <code>bridge_movie_genre</code></p>
+            </div>
+            <div class="metric-toggle">
+              <button class="pill-btn active" data-genre-metric="revenue">Revenue ($B)</button>
+              <button class="pill-btn" data-genre-metric="rating">Avg Rating</button>
+              <button class="pill-btn" data-genre-metric="roi">Avg ROI (%)</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="genreChart"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Top 10 Movies by Net Profit</h2>
+              <p class="card-sub">Highest <code>Revenue − Budget</code> performers in current selection</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="top10Chart"></canvas>
+          </div>
+        </article>
+
+        <article class="card chart-card">
+          <div class="card-head">
+            <div>
+              <h2>Rating vs. Net Profit &amp; Loss Risk</h2>
+              <p class="card-sub">Weighted Rating against Net Profit ($M); highlights zero-revenue &amp; loss outliers</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="scatterChart"></canvas>
+          </div>
+        </article>
+      </div>
+
+      <!-- Top 10 Profitable Movies Table -->
+      <article class="card table-card">
+        <div class="card-head">
+          <div>
+            <h2>Top 10 Most Profitable Movies (Computed: Revenue − Budget)</h2>
+            <p class="card-sub">Reconciled with SQL Query Q3 (<code>ORDER BY net_profit_usd DESC LIMIT 10</code>)</p>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="top10Table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Movie ID</th>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Genres</th>
+                <th>Language</th>
+                <th class="num">Budget ($M)</th>
+                <th class="num">Revenue ($M)</th>
+                <th class="num">Net Profit ($M)</th>
+                <th class="num">ROI (%)</th>
+                <th class="num">IMDb ★</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: MOVIE EXPLORER -->
+    <section id="tab-explorer" class="tab-panel">
+      <article class="card table-card">
+        <div class="card-head">
+          <div>
+            <h2>Interactive Movie Explorer</h2>
+            <p class="card-sub" id="explorerCount">Showing 0 records</p>
+          </div>
+          <div class="explorer-controls">
+            <label class="inline-label" for="sortSelect">Sort by:</label>
+            <select id="sortSelect">
+              <option value="profit_desc">Net Profit (High → Low)</option>
+              <option value="revenue_desc">Revenue (High → Low)</option>
+              <option value="imdb_desc">IMDb Rating (High → Low)</option>
+              <option value="roi_desc">ROI % (High → Low)</option>
+              <option value="year_desc">Release Year (Newest)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="explorerTable">
+            <thead>
+              <tr>
+                <th>Movie ID</th>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Genres</th>
+                <th>Lang / MPAA</th>
+                <th class="num">Budget ($M)</th>
+                <th class="num">Revenue ($M)</th>
+                <th class="num">Profit ($M)</th>
+                <th class="num">ROI %</th>
+                <th class="num">IMDb ★</th>
+                <th>Quality Flags</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="pagination-bar">
+          <button class="btn-secondary" id="prevPageBtn" type="button">← Previous</button>
+          <span id="pageIndicator">Page 1 of 1</span>
+          <button class="btn-secondary" id="nextPageBtn" type="button">Next →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: DATA QUALITY & SQL AUDIT -->
+    <section id="tab-governance" class="tab-panel">
+      <div class="governance-grid">
+        <article class="card table-card">
+          <div class="card-head">
+            <div>
+              <h2>Manual Genre Reconciliation Log (Action, Drama, Comedy)</h2>
+              <p class="card-sub">Cross-verified between Python Bridge Pandas &amp; SQLite <code>vw_genre_performance</code></p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="verifTable">
+              <thead>
+                <tr>
+                  <th>Genre</th>
+                  <th class="num">Movies (Py/SQL)</th>
+                  <th class="num">Py Avg ★</th>
+                  <th class="num">SQL Avg ★</th>
+                  <th class="num">Py Total Rev ($M)</th>
+                  <th class="num">SQL Total Rev ($M)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card table-card">
+          <div class="card-head">
+            <div>
+              <h2>Data Cleaning &amp; Quality Audit Log</h2>
+              <p class="card-sub">Zero silent drops — every anomaly logged in <code>data/clean/data_quality_log.csv</code></p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="dqTable">
+              <thead>
+                <tr>
+                  <th>Data Issue Detected</th>
+                  <th>Deterministic Rule Applied</th>
+                  <th class="num">Rows Affected</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card table-card">
+          <div class="card-head">
+            <div>
+              <h2>Automated Pipeline Test Suite (<code>tests/test_pipeline.py</code>)</h2>
+              <p class="card-sub">Key integrity, range validation, Python-vs-SQL parity &amp; edge-case verification</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="testTable">
+              <thead>
+                <tr>
+                  <th>Test ID</th>
+                  <th>Verification Check</th>
+                  <th>Status</th>
+                  <th>Observed Evidence</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <article class="card architecture-card">
+        <div class="card-head">
+          <div>
+            <h2>Pipeline Architecture &amp; Star Schema Summary</h2>
+            <p class="card-sub">End-to-end Python ETL → SQLite/Oracle Star Schema → Automated Test Suite → GitHub Pages &amp; Power BI</p>
+          </div>
+        </div>
+        <div class="arch-steps" id="reconCards"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ABES Engineering College · 2nd Year B.Tech Data Analyst Project (HCL Tech) · Project No. 22</span>
+      <span>Data Source: Reproducible IMDb/TMDB-style Synthetic Dataset (<code>seed=42</code>) · <a href="docs/03_Report.md">Project Report</a> · <a href="docs/02_SRS.md">SRS</a></span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

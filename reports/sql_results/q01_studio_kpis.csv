@@ -1,0 +1,2 @@
+total_movies,total_budget_usd,total_revenue_usd,total_net_profit_usd,avg_imdb_rating,avg_weighted_rating,avg_roi_pct,imputed_budget_movies,zero_revenue_movies
+1200,75259557993.73,231381049773.72,156121491779.99,6.93,6.93,193.56,76,51

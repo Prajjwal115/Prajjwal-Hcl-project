@@ -1,0 +1,169 @@
+{
+  "generated_at_utc": "2026-12-15T13:37:01Z",
+  "total_movies": 1200,
+  "unique_genres": 12,
+  "year_span": "2005-2025",
+  "total_budget_usd": 75259557993.73,
+  "total_revenue_usd": 231381049773.72,
+  "total_net_profit_usd": 156121491779.99,
+  "overall_roi_pct": 207.44,
+  "avg_movie_roi_pct": 193.56,
+  "avg_imdb_rating": 6.93,
+  "avg_weighted_rating": 6.93,
+  "profitable_movies": 1099,
+  "unprofitable_movies": 101,
+  "profitable_rate_pct": 91.58,
+  "imputed_budget_movies": 76,
+  "zero_revenue_movies": 51,
+  "sql_total_revenue_usd": 231381049773.72,
+  "python_sql_revenue_parity": true,
+  "top_genre_by_revenue": {
+    "genre": "Sci-Fi",
+    "total_revenue_usd": 53751088050.76,
+    "movie_count": 191
+  },
+  "top_genre_by_rating": {
+    "genre": "Drama",
+    "avg_imdb_rating": 7.17,
+    "movie_count": 204
+  },
+  "top_genre_by_roi": {
+    "genre": "Animation",
+    "avg_roi_pct": 222.39
+  },
+  "top_movie_by_profit": {
+    "movie_id": "MOV-0373",
+    "title": "The Hidden Horizon: Returns",
+    "release_year": 2020,
+    "net_profit_usd": 1878089919.0,
+    "roi_pct": 586.9,
+    "imdb_rating": 7.1
+  },
+  "peak_box_office_year": {
+    "release_year": 2024,
+    "total_revenue_usd": 16183452025.26,
+    "movie_count": 61
+  },
+  "top10_movies": [
+    {
+      "movie_id": "MOV-0373",
+      "title": "The Hidden Horizon: Returns",
+      "release_year": 2020,
+      "primary_genre": "Sci-Fi",
+      "genres_list": "Sci-Fi",
+      "budget_usd": 320000000.0,
+      "revenue_usd": 2198089919.0,
+      "net_profit_usd": 1878089919.0,
+      "roi_pct": 586.9,
+      "imdb_rating": 7.1
+    },
+    {
+      "movie_id": "MOV-0910",
+      "title": "The Quantum Solstice: II",
+      "release_year": 2017,
+      "primary_genre": "Action",
+      "genres_list": "Action",
+      "budget_usd": 244514043.51,
+      "revenue_usd": 1990384581.26,
+      "net_profit_usd": 1745870537.75,
+      "roi_pct": 714.02,
+      "imdb_rating": 8.0
+    },
+    {
+      "movie_id": "MOV-0028",
+      "title": "The Secret Paradox",
+      "release_year": 2005,
+      "primary_genre": "Sci-Fi",
+      "genres_list": "Sci-Fi|Thriller",
+      "budget_usd": 243401579.17,
+      "revenue_usd": 1928957060.77,
+      "net_profit_usd": 1685555481.6,
+      "roi_pct": 692.5,
+      "imdb_rating": 8.3
+    },
+    {
+      "movie_id": "MOV-0614",
+      "title": "Savage Paradox: Aftermath",
+      "release_year": 2006,
+      "primary_genre": "Action",
+      "genres_list": "Action|Adventure|Romance",
+      "budget_usd": 156489548.64,
+      "revenue_usd": 1732597656.12,
+      "net_profit_usd": 1576108107.48,
+      "roi_pct": 1007.17,
+      "imdb_rating": 7.9
+    },
+    {
+      "movie_id": "MOV-0163",
+      "title": "The Golden Protocol",
+      "release_year": 2024,
+      "primary_genre": "Fantasy",
+      "genres_list": "Fantasy|Romance|Comedy",
+      "budget_usd": 241578612.09,
+      "revenue_usd": 1778778081.88,
+      "net_profit_usd": 1537199469.79,
+      "roi_pct": 636.31,
+      "imdb_rating": 8.3
+    },
+    {
+      "movie_id": "MOV-0958",
+      "title": "The Phantom Matrix: Origins",
+      "release_year": 2017,
+      "primary_genre": "Animation",
+      "genres_list": "Animation|Thriller",
+      "budget_usd": 320000000.0,
+      "revenue_usd": 1830749044.96,
+      "net_profit_usd": 1510749044.96,
+      "roi_pct": 472.11,
+      "imdb_rating": 8.4
+    },
+    {
+      "movie_id": "MOV-0346",
+      "title": "The Final Mirage: Unbound",
+      "release_year": 2025,
+      "primary_genre": "Animation",
+      "genres_list": "Animation|Romance",
+      "budget_usd": 169616443.5,
+      "revenue_usd": 1652528274.39,
+      "net_profit_usd": 1482911830.89,
+      "roi_pct": 874.27,
+      "imdb_rating": 8.0
+    },
+    {
+      "movie_id": "MOV-0595",
+      "title": "The Fallen Matrix",
+      "release_year": 2022,
+      "primary_genre": "Sci-Fi",
+      "genres_list": "Sci-Fi|Mystery",
+      "budget_usd": 320000000.0,
+      "revenue_usd": 1760020554.78,
+      "net_profit_usd": 1440020554.78,
+      "roi_pct": 450.01,
+      "imdb_rating": 8.3
+    },
+    {
+      "movie_id": "MOV-0841",
+      "title": "The Silent Drift",
+      "release_year": 2024,
+      "primary_genre": "Fantasy",
+      "genres_list": "Fantasy",
+      "budget_usd": 241629326.6,
+      "revenue_usd": 1603314086.31,
+      "net_profit_usd": 1361684759.71,
+      "roi_pct": 563.54,
+      "imdb_rating": 6.1
+    },
+    {
+      "movie_id": "MOV-0575",
+      "title": "Bright Echo: Unbound",
+      "release_year": 2022,
+      "primary_genre": "Animation",
+      "genres_list": "Animation|Thriller",
+      "budget_usd": 245689281.81,
+      "revenue_usd": 1503054173.71,
+      "net_profit_usd": 1257364891.9,
+      "roi_pct": 511.77,
+      "imdb_rating": 7.8
+    }
+  ]
+}

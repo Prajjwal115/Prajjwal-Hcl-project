@@ -1,0 +1,5 @@
+budget_tier,movie_count,total_revenue_usd,total_net_profit_usd,avg_roi_pct,avg_imdb_rating,unprofitable_movies,zero_revenue_movies
+1. Indie (<$20M),176,7222562250.59,4656616432.75,185.63,6.77,17,8
+2. Mid-Budget ($20M-$60M),570,57824769025.41,37163297254.1,178.62,6.91,50,25
+3. Tentpole ($60M-$120M),305,82197355769.4,56059404109.14,214.87,7.03,24,13
+4. Blockbuster ($120M+),149,84136362728.32,58242173984.0,216.45,7.02,10,5

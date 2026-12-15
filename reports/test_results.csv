@@ -1,0 +1,8 @@
+test_id,test_name,status,details
+TC01,No Duplicate Primary Keys,PASS,"fact=0, genre=0, date=0, bridge=0"
+TC02,No Missing Required Fields,PASS,"null_fact=0, null_genre=0, null_bridge=0"
+TC03,Valid Value Ranges & Profit Formula,PASS,"bad_imdb=0, bad_tmdb=0, bad_budget=0, bad_rev=0, max_profit_delta=0.0000"
+TC04,Python Total Equals SQL Total,PASS,"py_rev=231,381,049,773.72 vs sql_rev=231,381,049,773.72; count=1200 vs 1200"
+TC05,Referential & Foreign Key Integrity,PASS,"orphan_years=0, orphan_bridge_movies=0, orphan_bridge_genres=0"
+TC06,Multi-Genre Bridge Aggregation Parity (Action),PASS,"Action count=190, revenue_diff=0.00"
+TC07,Edge Cases Handled & Quality Log Populated,PASS,"imputed_budgets=76, zero_revenue_movies=51, quality_rules_logged=15"

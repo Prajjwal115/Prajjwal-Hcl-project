@@ -1,0 +1,4 @@
+genre,python_movie_count,sql_movie_count,python_avg_imdb_rating,sql_avg_imdb_rating,rating_diff,python_total_revenue_usd,sql_total_revenue_usd,revenue_diff_usd,python_avg_revenue_usd,sql_avg_revenue_usd,reconciled_status
+Action,190,190,6.81,6.81,0.0,40024739808.61,40024739808.61,0.0,210656525.31,210656525.31,PASS
+Drama,204,204,7.17,7.17,0.0,27561757135.4,27561757135.4,0.0,135106652.62,135106652.62,PASS
+Comedy,196,196,6.71,6.71,0.0,24953010713.94,24953010713.94,0.0,127311279.15,127311279.15,PASS

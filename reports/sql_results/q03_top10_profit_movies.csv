@@ -1,0 +1,11 @@
+movie_id,title,release_year,primary_genre,genres_list,language,budget_usd,revenue_usd,net_profit_usd,roi_pct,imdb_rating,weighted_rating
+MOV-0373,The Hidden Horizon: Returns,2020,Sci-Fi,Sci-Fi,Hindi,320000000.0,2198089919.0,1878089919.0,586.9,7.1,6.98
+MOV-0910,The Quantum Solstice: II,2017,Action,Action,Hindi,244514043.51,1990384581.26,1745870537.75,714.02,8.0,7.92
+MOV-0028,The Secret Paradox,2005,Sci-Fi,Sci-Fi|Thriller,English,243401579.17,1928957060.77,1685555481.6,692.5,8.3,8.06
+MOV-0614,Savage Paradox: Aftermath,2006,Action,Action|Adventure|Romance,English,156489548.64,1732597656.12,1576108107.48,1007.17,7.9,7.9
+MOV-0163,The Golden Protocol,2024,Fantasy,Fantasy|Romance|Comedy,English,241578612.09,1778778081.88,1537199469.79,636.31,8.3,8.3
+MOV-0958,The Phantom Matrix: Origins,2017,Animation,Animation|Thriller,Spanish,320000000.0,1830749044.96,1510749044.96,472.11,8.4,8.64
+MOV-0346,The Final Mirage: Unbound,2025,Animation,Animation|Romance,English,169616443.5,1652528274.39,1482911830.89,874.27,8.0,8.16
+MOV-0595,The Fallen Matrix,2022,Sci-Fi,Sci-Fi|Mystery,English,320000000.0,1760020554.78,1440020554.78,450.01,8.3,8.26
+MOV-0841,The Silent Drift,2024,Fantasy,Fantasy,French,241629326.6,1603314086.31,1361684759.71,563.54,6.1,6.3
+MOV-0575,Bright Echo: Unbound,2022,Animation,Animation|Thriller,Hindi,245689281.81,1503054173.71,1257364891.9,511.77,7.8,7.88

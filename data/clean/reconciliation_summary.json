@@ -1,0 +1,14 @@
+{
+  "raw_metadata_rows": 1218,
+  "metadata_duplicates_removed": 18,
+  "raw_ratings_rows": 1222,
+  "ratings_duplicates_removed": 14,
+  "orphan_ratings_quarantined": 8,
+  "clean_fact_movies_rows": 1200,
+  "dim_genre_rows": 12,
+  "bridge_movie_genre_rows": 2347,
+  "dim_date_rows": 21,
+  "total_studio_revenue_usd": 231381049773.72,
+  "total_studio_budget_usd": 75259557993.73,
+  "total_studio_profit_usd": 156121491779.99
+}
